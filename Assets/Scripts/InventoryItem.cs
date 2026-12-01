@@ -27,6 +27,5 @@ public class InventoryItem : MonoBehaviour, IPointerClickHandler
     public void OnPointerClick(PointerEventData eventData)
     {
         Inventory.Singleton.SetCarriedItem(this);
-        Debug.Log("InventoryItem set carried item");
     }
 }

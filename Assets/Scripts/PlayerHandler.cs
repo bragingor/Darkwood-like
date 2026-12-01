@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerHandler : MonoBehaviour
 {
+    [SerializeField] private GameObject inventoryPanel;
     [SerializeField] private float speed;
     [SerializeField] private float pickUpradius;
     [SerializeField] private LayerMask weaponLayer;
@@ -18,6 +19,7 @@ public class PlayerHandler : MonoBehaviour
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
+        inventoryPanel.SetActive(false);
     }
 
     // Update is called once per frame
@@ -51,6 +53,11 @@ public class PlayerHandler : MonoBehaviour
             weapon.gameObject.GetComponent<BoxCollider2D>().enabled = false;
             weapon.gameObject.layer = 0;
         }
+    }
+
+    private void OnExit(InputValue inputValue)
+    {
+        inventoryPanel.SetActive(!inventoryPanel.activeSelf);
     }
 
     private void LookAt(Vector3 target)

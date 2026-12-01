@@ -8,7 +8,6 @@ public class InventorySlot : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log("Set item");
         if (Inventory.carriedItem == null) return;
         if (myTag != SlotTag.None && Inventory.carriedItem.myItem.itemTag != myTag) return;
         SetItem(Inventory.carriedItem);
