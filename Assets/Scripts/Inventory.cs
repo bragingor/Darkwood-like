@@ -54,13 +54,14 @@ public class Inventory : MonoBehaviour
     {
         if (carriedItem != null)
         {
-            if (item.activeSlot.myTag != SlotTag.None && item.activeSlot.myTag != carriedItem.myItem.itemTag) return;
-            item.activeSlot.SetItem(carriedItem);
-        }
+            if (item.activeSlot.myTag != SlotTag.None && item.activeSlot.myTag != carriedItem.myItem.itemTag)
+            {
+                EquipEquipment(item.activeSlot.myTag, null);
+                Debug.Log("Equip item");
+            }
 
-        if (item.activeSlot.myTag != SlotTag.None)
-        {
-            EquipEquipment(item.activeSlot.myTag, null);
+            item.activeSlot.SetItem(carriedItem);
+            Debug.Log("Transfered to an empty slot");
         }
 
         carriedItem = item;
