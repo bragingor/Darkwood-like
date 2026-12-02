@@ -4,12 +4,12 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Weapon
+  - Pick-up
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Weapon
+  - Pick-up
   - Water
   - UI
   - 

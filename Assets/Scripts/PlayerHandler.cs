@@ -47,11 +47,15 @@ public class PlayerHandler : MonoBehaviour
     private void OnInteract(InputValue inputValue)
     {
         var weapon = Physics2D.OverlapCircle(transform.position, pickUpradius, weaponLayer);
-        if (weapon != null)
+        if (weapon.gameObject != null && weapon.gameObject.tag == "Pick-up")
         {
+            /*
             weapon.gameObject.transform.SetParent(transform, true);
             weapon.gameObject.GetComponent<BoxCollider2D>().enabled = false;
             weapon.gameObject.layer = 0;
+            */
+            Inventory.Singleton.PickUpItem(weapon.gameObject.GetComponent<ItemPickUpObjectEquivalance>().equivalentItem);
+            Destroy(weapon.gameObject);
         }
     }
 
