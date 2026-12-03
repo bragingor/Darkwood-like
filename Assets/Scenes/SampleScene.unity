@@ -2006,6 +2006,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30958d62dd5a814488ba7fd3fb76eb2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHandler
+  health: 100
+  damage: 0
   inventoryPanel: {fileID: 1472089785}
   speed: 50
   pickUpradius: 1.34

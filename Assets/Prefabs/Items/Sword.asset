@@ -15,3 +15,5 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: c3eb920e1869f244eb6850e284ca8c18, type: 3}
   itemTag: 3
   equipmentPrefab: {fileID: 0}
+  damage: 100
+  durability: 0

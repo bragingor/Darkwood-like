@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerHandler : MonoBehaviour
 {
+    public static PlayerHandler Singletone;
+
+    [SerializeField] private int health = 100, damage = 50;
     [SerializeField] private GameObject inventoryPanel;
     [SerializeField] private float speed;
     [SerializeField] private float pickUpradius;
@@ -13,8 +16,11 @@ public class PlayerHandler : MonoBehaviour
     [HideInInspector] public static Vector2 mousePos;
 
     private Rigidbody2D _rb;
-    
 
+    private void Awake()
+    {
+        Singletone = this;
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -47,7 +53,8 @@ public class PlayerHandler : MonoBehaviour
     private void OnInteract(InputValue inputValue)
     {
         var weapon = Physics2D.OverlapCircle(transform.position, pickUpradius, weaponLayer);
-        if (weapon.gameObject != null && weapon.gameObject.tag == "Pick-up")
+        
+        if (weapon?.gameObject != null && weapon?.gameObject.tag == "Pick-up")
         {
             /*
             weapon.gameObject.transform.SetParent(transform, true);
@@ -80,5 +87,13 @@ public class PlayerHandler : MonoBehaviour
     {
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, pickUpradius);
+    }
+
+    public void WeaponSetFromInventory(InventoryItem item)
+    {
+        if (item == null) return;
+        Debug.Log("Weapon has been set from inventory");
+
+        damage = item.myItem.damage;
     }
 }

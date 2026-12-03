@@ -107,6 +107,16 @@ public class Inventory : MonoBehaviour
                 break;
             case SlotTag.None:
                 break;
+            case SlotTag.Weapon:
+                if (item == null)
+                {
+
+                }
+                else
+                {
+                    PlayerHandler.Singletone.WeaponSetFromInventory(item);
+                }
+                break;
         }
     }
 }

@@ -11,4 +11,6 @@ public class Item : ScriptableObject
 
     [Header("If the item can be equipped")]
     public GameObject equipmentPrefab;
+    public int damage;
+    public int durability;
 }
