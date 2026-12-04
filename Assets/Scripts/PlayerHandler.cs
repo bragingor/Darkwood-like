@@ -37,7 +37,9 @@ public class PlayerHandler : MonoBehaviour
 
     private void FixedUpdate()
     {
-        _rb.linearVelocity = transform.rotation * new Vector2(-movement.y, movement.x) * speed * Time.fixedDeltaTime;
+        if (Vector2.Distance(transform.position, mousePos) < 0.5)
+            return;
+        _rb.linearVelocity = transform.rotation * new Vector2(movement.x, movement.y) * speed * Time.fixedDeltaTime;
     }
 
     private void OnMove(InputValue inputValue)
@@ -75,7 +77,7 @@ public class PlayerHandler : MonoBehaviour
     {
         float lookAngle = AngleBetweenTwoPoints(transform.position, target);
 
-        transform.eulerAngles = new Vector3(0, 0, lookAngle);
+        transform.eulerAngles = new Vector3(0, 0, lookAngle + 90f);
     }
 
     private float AngleBetweenTwoPoints(Vector3 a, Vector3 b)
