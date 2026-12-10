@@ -16,6 +16,7 @@ public class PlayerHandler : MonoBehaviour
     [HideInInspector] public static Vector2 mousePos;
 
     private Rigidbody2D _rb;
+    private Animator _anim;
 
     private void Awake()
     {
@@ -25,6 +26,7 @@ public class PlayerHandler : MonoBehaviour
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _anim = GetComponent<Animator>();
         inventoryPanel.SetActive(false);
     }
 
@@ -45,6 +47,7 @@ public class PlayerHandler : MonoBehaviour
     private void OnMove(InputValue inputValue)
     {
         movement = inputValue.Get<Vector2>();
+        _anim.SetBool("walking", Mathf.Abs(movement.x) > 0 || Mathf.Abs(movement.y) > 0);
     }
 
     private void OnLook(InputValue inputValue)
