@@ -27,6 +27,7 @@ public class PlayerHandler : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         _anim = GetComponent<Animator>();
+        _anim.SetBool("walking", false);
         inventoryPanel.SetActive(false);
     }
 
