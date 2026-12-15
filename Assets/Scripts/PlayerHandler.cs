@@ -58,6 +58,7 @@ public class PlayerHandler : MonoBehaviour
 
     private void OnInteract(InputValue inputValue)
     {
+        
         var weapon = Physics2D.OverlapCircle(transform.position, pickUpradius, weaponLayer);
         
         if (weapon?.gameObject != null && weapon?.gameObject.tag == "Pick-up")
@@ -70,6 +71,11 @@ public class PlayerHandler : MonoBehaviour
             Inventory.Singleton.PickUpItem(weapon.gameObject.GetComponent<ItemPickUpObjectEquivalance>().equivalentItem);
             Destroy(weapon.gameObject);
         }
+    }
+
+    private void OnAttack(InputValue inputValue)
+    {
+        _anim.SetTrigger("preparingToAttack");
     }
 
     private void OnExit(InputValue inputValue)
@@ -95,11 +101,12 @@ public class PlayerHandler : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, pickUpradius);
     }
 
-    public void WeaponSetFromInventory(InventoryItem item)
+    public void WeaponSetFromInventory(InventoryItem item/*, InventorySlot slot*/)
     {
         if (item == null) return;
         Debug.Log("Weapon has been set from inventory");
 
         damage = item.myItem.damage;
+        //_anim
     }
 }

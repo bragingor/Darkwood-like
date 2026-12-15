@@ -18,6 +18,8 @@ public class Inventory : MonoBehaviour
     [Header("Debug")]
     [SerializeField] Button giveItemBtn;
 
+    [HideInInspector] public InventorySlot weaponItem;
+
 
     private void Awake()
     {
@@ -115,6 +117,7 @@ public class Inventory : MonoBehaviour
                 else
                 {
                     PlayerHandler.Singletone.WeaponSetFromInventory(item);
+                    //weaponItem
                 }
                 break;
         }
