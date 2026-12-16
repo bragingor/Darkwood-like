@@ -89,6 +89,11 @@ public class Inventory : MonoBehaviour
         item.transform.SetParent(draggablesTransform);
     }
 
+    public void SetNewItemInventoryPanelPickUp()
+    {
+
+    }
+
     public void EquipEquipment(SlotTag tag, InventoryItem item = null)
     {
         switch (tag)
@@ -116,8 +121,9 @@ public class Inventory : MonoBehaviour
                 }
                 else
                 {
-                    PlayerHandler.Singletone.WeaponSetFromInventory(item);
+                    //PlayerHandler.Singletone.WeaponSetFromInventory(item);
                     //weaponItem
+                    PlayerHandler.Singletone.damage = item.myItem.damage;
                 }
                 break;
         }

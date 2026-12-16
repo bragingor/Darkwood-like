@@ -6,7 +6,7 @@ public class PlayerHandler : MonoBehaviour
 {
     public static PlayerHandler Singletone;
 
-    [SerializeField] private int health = 100, damage = 50;
+    [HideInInspector] public int health = 100, damage = 50;
     [SerializeField] private GameObject inventoryPanel;
     [SerializeField] private float speed;
     [SerializeField] private float pickUpradius;
